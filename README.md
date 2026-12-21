@@ -10,6 +10,7 @@ A static website: plain HTML, no build step. Fonts load from Google Fonts.
 | `about.html` | `/about` |
 | `privacy.html` | `/privacy` |
 | `terms.html` | `/terms` |
+| `services.html` | `/services` |
 | `platform.html` | `/platform` |
 | `industries.html` | `/industries` |
 | `404.html` | shown for any unknown URL |
@@ -18,7 +19,7 @@ A static website: plain HTML, no build step. Fonts load from Google Fonts.
 
 ## Sharing previews (WhatsApp, LinkedIn, Slack, X)
 
-Every page has Open Graph and Twitter card tags, with a 1200×630 share image in `og/` (home, platform, industries, about; privacy and terms use the home image).
+Every page has Open Graph and Twitter card tags, with a 1200×630 share image in `og/` (home, services, platform, industries, about; privacy and terms use the home image).
 
 The tags use absolute links to `https://astrascale.vercel.app`. When the custom domain goes live, replace that address in every `.html` file so previews point at the new domain.
 
