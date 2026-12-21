@@ -27,6 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500&family=Schibsted+Grotesk:wght@400;800&family=IBM+Plex+Mono:wght@600&display=swap" rel="stylesheet">
 <style>
+:root{--k:.8}@media (max-width: 820px){:root{--k:.55}}
 body{margin:0;background:#FBF7F2}
 html{scroll-behavior:smooth}
 a{color:#431914;text-decoration:none}a:hover{color:#AE5138}
@@ -75,17 +76,17 @@ span[style*="border-radius: 999px"][style*="border: 1px solid #EADFD3"]:hover{bo
 </header>
 <script>(function(){var b=document.querySelector(".burger"),m=document.getElementById("site-menu");if(!b||!m)return;function set(o){m.classList.toggle("open",o);b.setAttribute("aria-expanded",o);b.setAttribute("aria-label",o?"Close menu":"Open menu");}b.addEventListener("click",function(){set(b.getAttribute("aria-expanded")!=="true");});m.addEventListener("click",function(e){if(e.target.closest("a"))set(false);});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&b.getAttribute("aria-expanded")==="true"){set(false);b.focus();}});})();</script>
 
-<section style="max-width: 1200px; margin: 0 auto; padding: 80px 32px 72px">
+<section style="max-width: 1200px; margin: 0 auto; padding: calc(80px * var(--k)) 32px calc(72px * var(--k))">
 <p style="margin: 0 0 20px; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #6B5A55">About us</p>
 <h1 style="margin: 0; max-width: 900px; font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: clamp(42px, 5.6vw, 76px); line-height: 1.04; letter-spacing: -2.2px">We make business processes intelligent, <span class="em">and leave them in your hands.</span></h1>
-<div style="margin-top: 56px; display: flex; flex-wrap: wrap; gap: 32px 64px">
+<div style="margin-top: calc(56px * var(--k)); display: flex; flex-wrap: wrap; gap: 32px 64px">
 <p style="flex: 1 1 420px; margin: 0; font-size: 19px; color: #594C4A">AstraScale AI helps enterprises transform how work gets done, with AI agents and enterprise-grade engineering. We start with one process, prove the outcome, and build from there.</p>
 </div>
 </section>
 
 <!-- People -->
 <section id="people" style="border-top: 1px solid #EADFD3; background: #FBF7F2">
-<div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px">
+<div style="max-width: 1200px; margin: 0 auto; padding: calc(88px * var(--k)) 32px">
 <div style="display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: end; margin-bottom: 72px">
 <div style="flex: 1 1 420px"><p style="margin: 0 0 20px; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #6B5A55">Our people</p><h2 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.1; letter-spacing: -1.2px">Built on deep enterprise <span class="em">engineering experience.</span></h2></div>
 <p style="flex: 1 1 360px; margin: 0; color: #594C4A">100+ combined years in business, product, AI and engineering, behind 300+ enterprise deployments at scale. All gathered by our leaders in earlier roles.</p>
@@ -102,7 +103,7 @@ span[style*="border-radius: 999px"][style*="border: 1px solid #EADFD3"]:hover{bo
 
 
 <section style="background: #F4EDE6; border-top: 1px solid #EADFD3">
-<div style="max-width: 1200px; margin: 0 auto; padding: 80px 32px">
+<div style="max-width: 1200px; margin: 0 auto; padding: calc(80px * var(--k)) 32px">
 <p style="margin: 0 0 20px; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #6B5A55">What we believe</p>
 <h2 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.1; letter-spacing: -1.2px; margin-bottom: 64px; max-width: 760px">AI should earn its place <span class="em">in production.</span></h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 40px">
@@ -114,13 +115,13 @@ span[style*="border-radius: 999px"][style*="border: 1px solid #EADFD3"]:hover{bo
 </div>
 </section>
 
-<section style="max-width: 1200px; margin: 0 auto; padding: 72px 32px; display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: center; justify-content: space-between">
+<section style="max-width: 1200px; margin: 0 auto; padding: calc(72px * var(--k)) 32px; display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: center; justify-content: space-between">
 <h2 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.1; letter-spacing: -1.2px; flex: 1 1 460px">How we <span class="em">work with you.</span></h2>
 <p style="flex: 1 1 360px; margin: 0; color: #594C4A">One joint team, accountable for the outcome, from the first conversation to live results. <a href="/services" style="font-weight: 500; color: #AE5138; white-space: nowrap">See our services →</a></p>
 </section>
 
 
-<section style="padding: 0 32px 88px">
+<section style="padding: 0 32px calc(88px * var(--k))">
 <div class="dark" style="max-width: 1136px; box-sizing: border-box; margin: 0 auto; background: #431914; color: #F4EDE6; border-radius: 28px; padding: clamp(48px, 6vw, 80px); display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
 <h2 style="margin: 0; flex: 1 1 420px; font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.1; letter-spacing: -1.2px">Let’s find the process <span class="em">to start with.</span></h2>
 <a href="mailto:contact@astrascale.ai" style="color: #431914; background: #FBF7F2; padding: 16px 30px; border-radius: 999px; font-weight: 500; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Book a discovery call</a>
