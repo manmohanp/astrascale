@@ -45,14 +45,16 @@ a[style*="border-radius: 999px"][style*="background: #431914"]:hover,a[style*="b
 a[style*="border-radius: 999px"][style*="border: 1px solid #D9C9B9"]:hover{background:#F4EDE6;border-color:#AE5138}
 a[style*="border-radius: 999px"][style*="border: 1px solid #6A3329"]:hover{border-color:#E8A27A}
 a[style*="border-radius: 999px"][style*="background: #FBF7F2"]:hover{background:#FFF0DD!important;color:#431914}
-[style*="background: #FFFCF8; border: 1px solid #EADFD3; border-radius: 1"],[style*="background: #FFFCF8; border: 1px solid #EADFD3; border-radius: 2"]{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
-[style*="background: #FFFCF8; border: 1px solid #EADFD3; border-radius: 1"]:hover,[style*="background: #FFFCF8; border: 1px solid #EADFD3; border-radius: 2"]:hover{transform:translateY(-4px);border-color:#D9C2B4;box-shadow:0 18px 40px -22px rgba(67,25,20,.35)}
-[style*="border: 1px solid #6A3329; border-radius: 1"],[style*="border: 1px solid #6A3329; border-"]{transition:transform .25s ease,border-color .25s ease,background-color .25s ease}
-[style*="border: 1px solid #6A3329; border-radius: 1"]:hover,div[style*="border: 1px solid #6A3329; border-"]:hover{transform:translateY(-4px);border-color:#E8A27A;background-color:rgba(232,162,122,.06)}
-span[style*="border: 1px solid #EADFD3; border-radius: 999px"]{transition:border-color .2s ease,color .2s ease,background-color .2s ease}
-span[style*="border: 1px solid #EADFD3; border-radius: 999px"]:hover{border-color:#E8A27A;color:#AE5138;background-color:#FFF6EC}
-@media (hover:none){[style]:hover{transform:none!important}}
-@media (prefers-reduced-motion: reduce){*,*::after{transition:none!important}[style]:hover{transform:none!important}}
+.hv,.hv-soft{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease,background-color .25s ease}
+.hv:hover{transform:translateY(-4px);border-color:#D9C2B4!important;box-shadow:0 18px 40px -22px rgba(67,25,20,.35)}
+.hv-dark:hover{box-shadow:0 18px 40px -18px rgba(67,25,20,.6)}
+.hv-ondark:hover{border-color:#E8A27A!important;background-color:rgba(232,162,122,.07);box-shadow:none}
+.hv-row{transition:border-color .25s ease,padding-left .25s ease}.hv-row:hover{border-top-color:#AE5138!important;padding-left:8px!important}
+.hv-soft:hover{transform:translateY(-2px);box-shadow:0 10px 24px -16px rgba(67,25,20,.45)}
+span[style*="border-radius: 999px"][style*="border: 1px solid #EADFD3"]{transition:border-color .2s ease,color .2s ease,background-color .2s ease}
+span[style*="border-radius: 999px"][style*="border: 1px solid #EADFD3"]:hover{border-color:#E8A27A;color:#AE5138;background-color:#FFF6EC!important}
+@media (hover:none){.hv:hover,.hv-soft:hover,a[style]:hover{transform:none!important}}
+@media (prefers-reduced-motion: reduce){*,*::after{transition:none!important}.hv:hover,.hv-soft:hover,a[style]:hover{transform:none!important}}
 @media (max-width: 820px){.navlinks a::after{display:none}}
 </style>
 </head>
