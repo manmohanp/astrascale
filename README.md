@@ -10,9 +10,19 @@ A static website: plain HTML, no build step. Fonts load from Google Fonts.
 | `about.html` | `/about` |
 | `privacy.html` | `/privacy` |
 | `terms.html` | `/terms` |
+| `platform.html` | `/platform` |
+| `industries.html` | `/industries` |
 | `404.html` | shown for any unknown URL |
 
 `vercel.json` turns on clean URLs (no `.html`) and adds basic security headers.
+
+## Sharing previews (WhatsApp, LinkedIn, Slack, X)
+
+Every page has Open Graph and Twitter card tags, with a 1200×630 share image in `og/` (home, platform, industries, about; privacy and terms use the home image).
+
+The tags use absolute links to `https://astrascale.vercel.app`. When the custom domain goes live, replace that address in every `.html` file so previews point at the new domain.
+
+WhatsApp and LinkedIn cache previews. After changing an image or title, use LinkedIn's Post Inspector to refresh it; WhatsApp picks up changes for links it has not seen before, or after its cache expires.
 
 ## Preview locally
 
