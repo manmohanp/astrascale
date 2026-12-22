@@ -1,0 +1,9 @@
+name: "IT and operations"
+order: 4
+icon: server
+description: "Tickets sorted and resolved, with access and changes handled within policy."
+processes:
+  - "Service desk"
+  - "Access requests"
+  - "Incident handling"
+  - "Knowledge search"

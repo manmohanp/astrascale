@@ -1,0 +1,9 @@
+name: "Customer service"
+order: 1
+icon: headset
+description: "Agents resolve routine requests and assist your people live on the rest."
+processes:
+  - "Enquiries by voice and chat"
+  - "Complaints"
+  - "Live-agent assistance"
+  - "Quality checks"

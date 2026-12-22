@@ -1,0 +1,77 @@
+---
+// The first screen: the promise, one short paragraph and the way in.
+import Button from '@/components/ui/Button.astro';
+---
+
+<section class="hero">
+  <div class="wrap in">
+    <h1><span>Measurable value from AI,</span> in the processes that run your business.</h1>
+    <div class="side">
+      <p class="lead">
+        AstraScale helps enterprises redesign their core processes with AI built in. We measure the value with you, and
+        everything we build is yours to keep.
+      </p>
+      <div class="actions">
+        <Button href="#contact">Start with one process</Button>
+        <a class="more" href="#steamforge">See how it works</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    background: var(--c-white);
+    padding-inline: var(--gutter);
+    padding-block: clamp(32px, 4cqw, 56px);
+    min-height: clamp(0px, 32cqw, 460px);
+    display: flex;
+    align-items: center;
+  }
+
+  .in {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 28px 64px;
+  }
+
+  h1 {
+    flex: 1 0 54cqw;
+    max-width: 800px;
+    font-size: clamp(38px, 4.45cqw, 64px);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+  }
+
+  h1 span {
+    display: block;
+  }
+
+  .side {
+    flex: 1 1 320px;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 28px;
+  }
+
+  .more {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--c-mahogany);
+    text-underline-offset: 4px;
+  }
+</style>

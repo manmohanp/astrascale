@@ -1,0 +1,417 @@
+---
+// "What we offer": tabs on wide screens, a plain stack of the same panels on narrow ones.
+// To change an offer, edit the list below. Every panel's text is always in the page.
+import Icon from '@/components/ui/Icon.astro';
+import type { IconName } from '@/components/ui/icons';
+import { offerArt } from './art';
+
+const offers: {
+  id: keyof typeof offerArt;
+  icon: IconName;
+  name: string;
+  blurb: string;
+  title: string;
+  text: string;
+  value: string;
+  covers: string[];
+}[] = [
+  {
+    id: 'business',
+    icon: 'briefcase',
+    name: 'Business',
+    blurb: 'Process and domain know-how, with your rules and regulation built in',
+    title: 'Redesign the process for the result you want',
+    text: 'We study how the process runs today and redesign it from end to end with AI, with your rules and your regulator’s built in. You don’t get AI added to the old way of working.',
+    value: 'A process designed for the result, from end to end.',
+    covers: [
+      'Process redesign',
+      'Customer onboarding and checks',
+      'Fraud and money-laundering monitoring',
+      'Regulatory compliance',
+      'Core system modernization',
+    ],
+  },
+  {
+    id: 'product',
+    icon: 'message-square',
+    name: 'Product',
+    blurb: 'The assistants, agents and journeys your customers and employees use',
+    title: 'Design what your customers and employees use',
+    text: 'We design and build the assistants, agents and journeys people use, in chat and voice, including work that runs for days until it is finished.',
+    value: 'Experiences people choose to use, built on what has worked before.',
+    covers: [
+      'AI agents and agent platforms',
+      'Chat and voice assistants',
+      'Agentic search',
+      'Long-running journeys',
+      'Help for employees and live agents',
+      'Product strategy and roadmaps',
+    ],
+  },
+  {
+    id: 'ai',
+    icon: 'flask-conical',
+    name: 'AI',
+    blurb: 'Models tuned and tested on your own work, with guardrails',
+    title: 'Make the AI accurate, safe and yours',
+    text: 'We choose, tune and test models on your own work, add guardrails, and switch when a better or lower-cost model arrives.',
+    value: 'Quality you can check, with no lock-in to one model or supplier.',
+    covers: [
+      'Fine-tuned models',
+      'Testing on your own work',
+      'Safety and guardrails',
+      'Model orchestration',
+      'Speech and language tuning',
+      'Multilingual AI',
+    ],
+  },
+  {
+    id: 'engineering',
+    icon: 'cloud',
+    name: 'Engineering',
+    blurb: 'From pilot to production, running at scale in your environment',
+    title: 'Take it live and keep it running',
+    text: 'Our engineers work inside your team to take a pilot to production, connect it to your systems and run it at scale, in the cloud or in your own environment.',
+    value: 'Value that reaches production, with your team ready to run it.',
+    covers: [
+      'Pilot to production',
+      'Scaling and cloud operations',
+      'Hosting in your own environment',
+      'Systems integration',
+      'Enterprise architecture',
+      'Engineers inside your team',
+      'Real-time voice systems',
+    ],
+  },
+];
+---
+
+<section class="section" id="what-we-offer" aria-labelledby="offer-title">
+  <div class="wrap in">
+    <div class="intro">
+      <h2 class="h2" id="offer-title">What we offer, built around the value you want</h2>
+      <p class="lead">
+        One team covers the business, the product, the AI and the engineering, so the value doesn&rsquo;t get lost between
+        suppliers.
+      </p>
+    </div>
+
+    <div class="offer" data-tabs>
+      <div class="tabs" role="tablist" aria-label="What we offer" aria-orientation="vertical">
+        {
+          offers.map((offer, i) => (
+            <button
+              class="tab"
+              type="button"
+              role="tab"
+              id={`offer-${offer.id}-tab`}
+              aria-controls={`offer-${offer.id}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              tabindex={i === 0 ? 0 : -1}
+            >
+              <span class="tab-icon">
+                <Icon name={offer.icon} size={26} />
+              </span>
+              <span class="tab-text">
+                <span class="tab-name">{offer.name}</span>
+                <span class="tab-blurb">{offer.blurb}</span>
+              </span>
+              <Icon name="chevron-right" size={22} class="tab-chevron" />
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="panels">
+        {
+          offers.map((offer) => (
+            <div class="panel" id={`offer-${offer.id}`} data-panel>
+              <div class="panel-top">
+                <div class="panel-copy">
+                  <p class="panel-name">
+                    <Icon name={offer.icon} size={20} />
+                    {offer.name}
+                  </p>
+                  <h3>{offer.title}</h3>
+                  <p class="lead">{offer.text}</p>
+                </div>
+                <div class="panel-art" set:html={offerArt[offer.id]} />
+              </div>
+              <div class="value">
+                <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+                  <rect width="40" height="40" rx="12" fill="#54201a" />
+                  <path d="M20 8Q21.9 18.1 32 20Q21.9 21.9 20 32Q18.1 21.9 8 20Q18.1 18.1 20 8Z" fill="#9acbff" />
+                </svg>
+                <div>
+                  <p class="small-label">The value to you</p>
+                  <p class="value-text">{offer.value}</p>
+                </div>
+              </div>
+              <div>
+                <p class="small-label covers-label">What it covers</p>
+                <ul class="covers">
+                  {offer.covers.map((item) => <li>{item}</li>)}
+                </ul>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initTabs } from '@/scripts/tabs';
+  initTabs();
+</script>
+
+<style>
+  .in {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(36px, 4cqw, 56px);
+  }
+
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .intro .h2 {
+    max-width: 820px;
+  }
+
+  .intro .lead {
+    max-width: 640px;
+  }
+
+  .offer {
+    --tabs-mode: stack;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 24px clamp(24px, 2.8cqw, 40px);
+  }
+
+  .tabs {
+    display: none;
+    flex: 0 0 clamp(300px, 29cqw, 390px);
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .tab {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+    padding: 16px 16px 16px 20px;
+    border: 1px solid var(--c-line);
+    border-radius: 20px;
+    background: var(--c-white);
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .tab:hover {
+    border-color: var(--c-line-strong);
+  }
+
+  .tab[aria-selected='true'] {
+    border-color: var(--c-soft);
+    background: var(--c-soft);
+  }
+
+  .tab-icon {
+    flex: none;
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--c-soft);
+    color: var(--c-mahogany);
+  }
+
+  .tab[aria-selected='true'] .tab-icon {
+    background: var(--c-mahogany);
+    color: var(--c-white);
+  }
+
+  .tab-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .tab-name {
+    display: block;
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: clamp(23px, 2cqw, 28px);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--c-muted);
+  }
+
+  .tab[aria-selected='true'] .tab-name {
+    color: var(--c-ink);
+  }
+
+  .tab-blurb {
+    display: block;
+    margin-top: 5px;
+    font-size: 16px;
+    line-height: 23px;
+    color: var(--c-muted);
+    text-wrap: pretty;
+  }
+
+  .tab :global(.tab-chevron) {
+    color: var(--c-mahogany);
+    opacity: 0;
+  }
+
+  .tab[aria-selected='true'] :global(.tab-chevron) {
+    opacity: 1;
+  }
+
+  .panels {
+    flex: 1 1 480px;
+    min-width: 0;
+  }
+
+  .panel {
+    margin-bottom: 20px;
+    background: var(--c-soft);
+    border-radius: var(--r-card);
+    padding: clamp(22px, 3.2cqw, 44px);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(20px, 2.2cqw, 28px);
+  }
+
+  .panel-top {
+    display: flex;
+    flex-wrap: wrap-reverse;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px 40px;
+  }
+
+  .panel-copy {
+    flex: 1 1 340px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .panel-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+    color: var(--c-mahogany);
+  }
+
+  .panel h3 {
+    max-width: 560px;
+    font-size: clamp(26px, 2.5cqw, 36px);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+  }
+
+  .panel .lead {
+    max-width: 560px;
+  }
+
+  .panel-art {
+    flex: none;
+    width: clamp(104px, 12.5cqw, 180px);
+    aspect-ratio: 1;
+    border-radius: 20px;
+    background: var(--c-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .panel-art :global(svg) {
+    display: block;
+    height: 100%;
+    max-width: 100%;
+    aspect-ratio: 1;
+  }
+
+  .value {
+    background: var(--c-white);
+    border-radius: var(--r-tile);
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .small-label {
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
+    color: var(--c-muted);
+  }
+
+  .value-text {
+    margin-top: 2px;
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: clamp(19px, 1.6cqw, 23px);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  .covers-label {
+    margin-bottom: 12px;
+  }
+
+  .covers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .covers li {
+    padding: 7px 16px;
+    border: 1px solid var(--c-line-soft);
+    border-radius: 999px;
+    background: var(--c-white);
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  /* Wide screens with scripts: the tab list appears and one panel shows at a time. */
+  @container page (min-width: 900px) {
+    :global(html.js) .offer {
+      --tabs-mode: tabs;
+    }
+
+    :global(html.js) .tabs {
+      display: flex;
+    }
+
+    :global(html.js) .panel {
+      min-height: 604px;
+      margin-bottom: 0;
+    }
+
+    /* Before the script has run, show only the first panel so nothing jumps. */
+    :global(html.js) .offer:not([data-mode]) .panel:not(:first-child) {
+      display: none;
+    }
+  }
+</style>

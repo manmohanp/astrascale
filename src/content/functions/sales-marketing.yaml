@@ -1,0 +1,9 @@
+name: "Sales and marketing"
+order: 6
+icon: megaphone
+description: "Teams get prepared material and faster answers for customers."
+processes:
+  - "Lead follow-up"
+  - "Proposals and quotes"
+  - "Campaign content"
+  - "Account research"

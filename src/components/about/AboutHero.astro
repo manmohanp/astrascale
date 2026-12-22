@@ -1,0 +1,41 @@
+---
+// Top of the About us page: what the company does, in one headline and one short paragraph.
+---
+
+<section class="hero">
+  <div class="inner">
+    <p class="label">About us</p>
+    <h1>We redesign core processes with AI, and leave them in your hands</h1>
+    <p class="lead">
+      AstraScale helps enterprises get measurable value from AI. We start with one process, prove the value and build
+      from there. Everything we build is yours to keep.
+    </p>
+  </div>
+</section>
+
+<style>
+  .hero {
+    background: var(--c-white);
+    padding-inline: var(--gutter);
+    padding-block: clamp(44px, 5.6cqw, 84px) clamp(48px, 5.6cqw, 84px);
+  }
+
+  .inner {
+    max-width: var(--wrap);
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  h1 {
+    max-width: 980px;
+    font-size: clamp(36px, 4.6cqw, 62px);
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+  }
+
+  .lead {
+    max-width: 740px;
+  }
+</style>

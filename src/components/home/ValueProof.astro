@@ -1,0 +1,327 @@
+---
+// "How you know the value is real": the three steps, and the scorecard that both teams share.
+import Icon from '@/components/ui/Icon.astro';
+
+const steps = [
+  {
+    icon: 'target',
+    title: 'Agree first',
+    text: 'Before we build, we write down the value to aim for, where things stand today, and who in your business owns the goal.',
+  },
+  {
+    icon: 'bar-chart-3',
+    title: 'Measure together',
+    text: 'We track early signs as well as the business gain, compare with work that hasn’t changed where we can, and count the full cost, so you see the net value.',
+  },
+  {
+    icon: 'circle-check',
+    title: 'Decide on facts',
+    text: 'At each review we choose together what happens next. Stopping early is a good result too, because it saves money.',
+  },
+] as const;
+
+const decisions = [
+  { icon: 'trending-up', lead: 'Scale.', text: 'The value is there, so we extend it.' },
+  { icon: 'wrench', lead: 'Fix.', text: 'It falls short, so we find out why and tune it.' },
+  { icon: 'circle-stop', lead: 'Stop.', text: 'The case no longer holds, so you spend no more.' },
+] as const;
+---
+
+<section class="section" id="value" aria-labelledby="value-title">
+  <div class="wrap in">
+    <div class="intro">
+      <h2 class="h2" id="value-title">How you know the value is real</h2>
+      <p class="lead">
+        <i>forge</i>Intelligence gives your team and ours one scorecard, so every decision rests on the same facts.
+      </p>
+    </div>
+
+    <div class="cols">
+      <ol class="steps" role="list">
+        {
+          steps.map((step) => (
+            <li class="step">
+              <div class="rail">
+                <span class="step-icon">
+                  <Icon name={step.icon} />
+                </span>
+                <span class="rail-line" aria-hidden="true" />
+              </div>
+              <div class="step-copy">
+                <h3 class="h3">{step.title}</h3>
+                <p>{step.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="score">
+        <p class="score-label">One scorecard</p>
+        <h3 class="h3">The same facts for your team and ours</h3>
+
+        <div class="chart" aria-hidden="true">
+          <div class="chart-today"><span>Today</span></div>
+          <div class="chart-line">
+            <span class="to-go"></span>
+            <span class="done"></span>
+            <span class="start"></span>
+            <span class="now"></span>
+            <svg class="goal" viewBox="0 0 36 36">
+              <path d="M18 0Q20.9 15.1 36 18Q20.9 20.9 18 36Q15.1 20.9 0 18Q15.1 15.1 18 0Z" fill="#9acbff"></path>
+            </svg>
+          </div>
+          <div class="chart-ends"><span>Starting point</span><span>The value to aim for</span></div>
+        </div>
+
+        <p class="decide">At each review, we decide together</p>
+        <ul class="decisions">
+          {
+            decisions.map((item) => (
+              <li>
+                <span class="decision-icon">
+                  <Icon name={item.icon} size={18} />
+                </span>
+                <p>
+                  <b>{item.lead}</b> {item.text}
+                </p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .in {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(36px, 4.4cqw, 60px);
+  }
+
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .intro .h2 {
+    max-width: 860px;
+  }
+
+  .intro .lead {
+    max-width: 680px;
+  }
+
+  .cols {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: clamp(32px, 5cqw, 72px);
+  }
+
+  .steps {
+    flex: 1.15 1 420px;
+    min-width: 0;
+  }
+
+  .step {
+    display: flex;
+    gap: clamp(16px, 1.8cqw, 24px);
+  }
+
+  .rail {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .step-icon {
+    flex: none;
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+    background: var(--c-soft);
+    color: var(--c-mahogany);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .rail-line {
+    flex: 1;
+    width: 2px;
+    min-height: 20px;
+    margin-top: 8px;
+    background: var(--c-line-soft);
+  }
+
+  .step:last-child .rail-line {
+    display: none;
+  }
+
+  .step-copy {
+    min-width: 0;
+    padding: 4px 0 clamp(26px, 2.8cqw, 38px);
+  }
+
+  .step:last-child .step-copy {
+    padding-bottom: 0;
+  }
+
+  .step-copy p {
+    margin-top: 8px;
+    max-width: 560px;
+    color: var(--c-muted);
+  }
+
+  .score {
+    flex: 1 1 400px;
+    min-width: 0;
+    border-radius: var(--r-card);
+    background: var(--c-soft);
+    padding: clamp(24px, 2.8cqw, 40px);
+  }
+
+  .score-label {
+    font-size: 15px;
+    line-height: 20px;
+    color: var(--c-muted);
+  }
+
+  .score .h3 {
+    margin-top: 4px;
+    text-wrap: wrap;
+  }
+
+  /* The small chart: a line from the starting point, through today, towards the goal. */
+  .chart {
+    --today: 60%;
+    margin-top: 26px;
+    font-size: 15px;
+    line-height: 20px;
+  }
+
+  .chart-today {
+    position: relative;
+    height: 26px;
+  }
+
+  .chart-today span {
+    position: absolute;
+    left: var(--today);
+    bottom: 2px;
+    transform: translateX(-50%);
+    font-weight: 700;
+  }
+
+  .chart-line {
+    position: relative;
+    height: 36px;
+  }
+
+  .chart-line span,
+  .goal {
+    position: absolute;
+  }
+
+  .to-go {
+    left: 8px;
+    right: 14px;
+    top: 17px;
+    border-top: 2px dashed var(--c-line-soft);
+  }
+
+  .done {
+    left: 8px;
+    top: 16px;
+    width: calc(var(--today) - 8px);
+    height: 4px;
+    border-radius: 2px;
+    background: var(--c-mahogany);
+  }
+
+  .start {
+    left: 0;
+    top: 9px;
+    width: 18px;
+    height: 18px;
+    border: 3px solid var(--c-mahogany);
+    border-radius: 50%;
+    background: var(--c-white);
+  }
+
+  .now {
+    left: calc(var(--today) - 10px);
+    top: 8px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--c-mahogany);
+  }
+
+  .goal {
+    right: -4px;
+    top: 0;
+    width: 36px;
+    height: 36px;
+  }
+
+  .chart-ends {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 4px;
+    color: var(--c-muted);
+  }
+
+  .chart-ends span:last-child {
+    text-align: right;
+  }
+
+  .decide {
+    margin: clamp(26px, 2.6cqw, 36px) 0 10px;
+    font-size: 17px;
+    line-height: 24px;
+    font-weight: 700;
+  }
+
+  .decisions {
+    border-bottom: 1px solid var(--c-line-soft);
+  }
+
+  .decisions li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 0;
+    border-top: 1px solid var(--c-line-soft);
+  }
+
+  .decision-icon {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--c-line-soft);
+    border-radius: 10px;
+    background: var(--c-white);
+    color: var(--c-mahogany);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .decisions p {
+    padding-top: 5px;
+    font-size: 17px;
+    line-height: 26px;
+    color: var(--c-muted);
+  }
+
+  .decisions b {
+    color: var(--c-ink);
+  }
+</style>

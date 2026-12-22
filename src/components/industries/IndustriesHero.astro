@@ -1,0 +1,87 @@
+---
+// Top of the Industries page: the page title, the lead text and a grid of the industries' icons.
+import type { CollectionEntry } from 'astro:content';
+import Icon from '@/components/ui/Icon.astro';
+
+interface Props {
+  industries: CollectionEntry<'industries'>[];
+}
+const { industries } = Astro.props;
+---
+
+<section class="hero">
+  <div class="inner">
+    <div class="copy">
+      <p class="label">Industries</p>
+      <h1>How we work with your industry and your business</h1>
+      <p class="lead">
+        Every industry has its own processes, controls and ways to measure value, and every business runs them in its
+        own way. We bring what we know of your industry, then shape the work around how your business runs.
+      </p>
+    </div>
+    <!-- Decoration only: the same icons label the industries in the list below. -->
+    <div class="tiles" aria-hidden="true">
+      {industries.map((industry) => <span class="tile"><Icon name={industry.data.icon} size={34} stroke={1.75} /></span>)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    background: var(--c-white);
+    padding-inline: var(--gutter);
+    padding-block: clamp(40px, 5cqw, 76px) clamp(40px, 4.4cqw, 64px);
+  }
+
+  .inner {
+    max-width: var(--wrap);
+    margin-inline: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 36px clamp(32px, 6cqw, 96px);
+  }
+
+  .copy {
+    flex: 1 1 480px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  h1 {
+    max-width: 980px;
+    font-size: clamp(36px, 4.6cqw, 62px);
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+  }
+
+  .lead {
+    max-width: 680px;
+  }
+
+  .tiles {
+    flex: 0 1 clamp(250px, 26cqw, 350px);
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(10px, 1cqw, 14px);
+  }
+
+  .tile {
+    aspect-ratio: 1;
+    border-radius: 24%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--c-soft);
+    color: var(--c-mahogany);
+  }
+
+  .tile:nth-child(even) {
+    background: var(--c-white);
+    border: 1px solid var(--c-line-soft);
+  }
+</style>

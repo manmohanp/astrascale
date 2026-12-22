@@ -1,0 +1,135 @@
+---
+// "And the processes every enterprise runs": one card per business function, from src/content/functions.
+import type { CollectionEntry } from 'astro:content';
+import Icon from '@/components/ui/Icon.astro';
+
+interface Props {
+  functions: CollectionEntry<'functions'>[];
+}
+const { functions } = Astro.props;
+---
+
+<section class="functions" id="every-enterprise" aria-labelledby="every-enterprise-title">
+  <div class="inner">
+    <div class="intro">
+      <h2 class="h2" id="every-enterprise-title">And the processes every enterprise runs</h2>
+      <p class="lead">
+        Whatever your industry, the same work sits behind it. These are often the fastest places to prove value,
+        because volumes are high and the work is well understood.
+      </p>
+    </div>
+    <div class="grid">
+      {
+        functions.map(({ data }) => (
+          <article class="card">
+            <div class="head">
+              <span class="tile">
+                <Icon name={data.icon} size={20} />
+              </span>
+              <h3>{data.name}</h3>
+            </div>
+            <p class="about">{data.description}</p>
+            <ul class="list">
+              {data.processes.map((process) => (
+                <li>{process}</li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .functions {
+    background: var(--c-soft);
+    padding-inline: var(--gutter);
+    padding-block: clamp(56px, 7cqw, 100px);
+  }
+
+  .inner {
+    max-width: var(--wrap);
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(32px, 4cqw, 56px);
+  }
+
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .h2 {
+    max-width: 760px;
+  }
+
+  .lead {
+    max-width: 700px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: clamp(14px, 1.6cqw, 22px);
+  }
+
+  .card {
+    border: 1px solid var(--c-line-soft);
+    border-radius: 20px;
+    background: var(--c-white);
+    padding: clamp(20px, 2cqw, 26px);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .tile {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    background: var(--c-soft);
+    color: var(--c-mahogany);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    /* As in the agreed design: the title breaks where it falls, without balancing the lines. */
+    text-wrap: wrap;
+  }
+
+  .about {
+    max-width: 400px;
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--c-muted);
+  }
+
+  /* Pushed to the bottom, so the lists line up across a row of cards. */
+  .list {
+    margin-top: auto;
+    border-bottom: 1px solid var(--c-line-soft);
+  }
+
+  .list li {
+    padding: 9px 0;
+    border-top: 1px solid var(--c-line-soft);
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--c-ink);
+  }
+</style>

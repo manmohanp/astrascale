@@ -1,0 +1,105 @@
+---
+// "Who we are": the team in a sentence, then what the team believes.
+import Icon from '@/components/ui/Icon.astro';
+import type { IconName } from '@/components/ui/icons';
+import AboutSection from './AboutSection.astro';
+
+const beliefs: { icon: IconName; title: string; text: string }[] = [
+  {
+    icon: 'drafting-compass',
+    title: 'Redesign drives the value',
+    text: 'The gains come from rebuilding core processes end to end, not from adding AI task by task.',
+  },
+  {
+    icon: 'target',
+    title: 'Value you can measure',
+    text: 'Gains in growth, cost, service and risk, proven in live production rather than in a pilot.',
+  },
+  {
+    icon: 'key',
+    title: 'Ownership, not rental',
+    text: 'Your data, models and processes stay yours, not locked inside a vendor’s platform.',
+  },
+  {
+    icon: 'split',
+    title: 'Freedom to choose',
+    text: 'Room to switch models and clouds as the technology moves, without rebuilding what works.',
+  },
+];
+---
+
+<AboutSection
+  id="who-we-are"
+  soft
+  label="Who we are"
+  title="A team that has taken enterprise AI into production, many times over"
+  lead="We are leaders in business, product, AI and engineering. We have spent our careers getting AI out of the pilot and into daily use, in one enterprise after another."
+  titleWidth={820}
+>
+  <div class="beliefs">
+    <p class="label">What we believe: AI should earn its place in production</p>
+    <ul class="grid">
+      {
+        beliefs.map((belief) => (
+          <li class="belief">
+            <span class="badge">
+              <Icon name={belief.icon} size={22} />
+            </span>
+            <h3>{belief.title}</h3>
+            <p>{belief.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</AboutSection>
+
+<style>
+  .beliefs {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .label {
+    text-wrap: wrap;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: clamp(24px, 3cqw, 44px);
+  }
+
+  .belief {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .badge {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--c-white);
+    color: var(--c-mahogany);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  h3 {
+    font-size: 21px;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    text-wrap: wrap;
+  }
+
+  .belief p {
+    max-width: 420px;
+    font-size: 17px;
+    line-height: 26px;
+    color: var(--c-muted);
+  }
+</style>

@@ -1,0 +1,251 @@
+---
+// "The value you can expect": a row of cards that scrolls sideways.
+// To add or change a card, edit the list below. The drawings live in art.ts.
+import Icon from '@/components/ui/Icon.astro';
+import { valueArt } from './art';
+
+const cards: { art: keyof typeof valueArt; tag: string; title: string; text: string; measures: string[] }[] = [
+  {
+    art: 'growth',
+    tag: 'Growth',
+    title: 'Grow your business',
+    text: 'Win more customers, keep them longer and deepen every relationship.',
+    measures: ['New customers won', 'Customers who stay', 'Customer lifetime value'],
+  },
+  {
+    art: 'experience',
+    tag: 'Experience',
+    title: 'Experiences your customers love',
+    text: 'Problems solved the first time, on any channel, and more rewarding work for your people.',
+    measures: ['Resolved on first contact', 'Customer satisfaction', 'Employee satisfaction'],
+  },
+  {
+    art: 'efficiency',
+    tag: 'Efficiency',
+    title: 'Time back for your team',
+    text: 'AI takes the routine steps, so work moves faster, costs less and your people focus on what matters.',
+    measures: ['Time on routine work', 'Cost per case', 'Time to complete a case'],
+  },
+  {
+    art: 'finance',
+    tag: 'Finance',
+    title: 'Healthier working capital',
+    text: 'Buy the right things at the right price and time, bill accurately and get paid on time.',
+    measures: ['Time to payment', 'Billing accuracy', 'Procurement savings'],
+  },
+  {
+    art: 'risk',
+    tag: 'Risk and trust',
+    title: 'Lower risk, more trust',
+    text: 'Fewer errors and losses, stronger compliance, and decisions you can explain to customers and regulators.',
+    measures: ['Errors and losses', 'Compliance findings', 'Decisions with a clear record'],
+  },
+  {
+    art: 'speed',
+    tag: 'Speed to change',
+    title: 'Move as fast as your market',
+    text: 'Launch new products sooner and adapt quickly when conditions change.',
+    measures: ['Time to launch', 'Time to make a change', 'Changes delivered each quarter'],
+  },
+];
+---
+
+<section class="values" aria-labelledby="values-title" data-carousel>
+  <div class="top">
+    <h2 id="values-title">The value you can expect</h2>
+    <div class="ctrl">
+      <span class="count" data-carousel-count></span>
+      <button class="arrow" type="button" aria-label="Previous" data-carousel-prev>
+        <Icon name="chevron-left" size={20} />
+      </button>
+      <button class="arrow" type="button" aria-label="Next" data-carousel-next>
+        <Icon name="chevron-right" size={20} />
+      </button>
+    </div>
+  </div>
+  <div class="track" role="group" aria-label="Kinds of value" tabindex="0" data-carousel-track>
+    {
+      cards.map((card) => (
+        <article class="card" aria-label={card.tag}>
+          <div class="art" set:html={valueArt[card.art]} />
+          <div class="copy">
+            <p class="tag">{card.tag}</p>
+            <h3>{card.title}</h3>
+            <p class="text">{card.text}</p>
+          </div>
+          <div class="measures">
+            <p class="m-label">Measured by</p>
+            <ul class="m-list">
+              {card.measures.map((measure) => <li>{measure}</li>)}
+            </ul>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  import { initCarousels } from '@/scripts/carousel';
+  initCarousels();
+</script>
+
+<style>
+  .values {
+    /* Lines the row up with the page's content edge, however wide the screen. */
+    --edge: max(24px, min(5.6cqw, 80px), calc((100cqw - var(--wrap)) / 2));
+    background: var(--c-soft);
+    padding-block: clamp(24px, 2cqw, 28px) clamp(32px, 2.8cqw, 40px);
+  }
+
+  .top {
+    padding-inline: var(--edge);
+    margin-bottom: 18px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  h2 {
+    font-size: clamp(20px, 1.7cqw, 24px);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-wrap: wrap;
+  }
+
+  .ctrl {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* The buttons need scripts; the row itself scrolls without them. */
+  :global(html:not(.js)) .ctrl {
+    display: none;
+  }
+
+  .count {
+    margin-right: 6px;
+    white-space: nowrap;
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--c-muted);
+  }
+
+  .arrow {
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--c-line-strong);
+    border-radius: 50%;
+    background: var(--c-white);
+    color: var(--c-ink);
+    cursor: pointer;
+  }
+
+  .arrow[aria-disabled='true'] {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .track {
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--edge);
+    padding-inline: var(--edge);
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .card {
+    flex: none;
+    width: clamp(280px, 66cqw, 980px);
+    max-width: 84cqw;
+    scroll-snap-align: start;
+    background: var(--c-white);
+    border: 1px solid var(--c-line);
+    border-radius: var(--r-tile);
+    padding: clamp(20px, 2cqw, 28px);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px clamp(20px, 2.5cqw, 36px);
+  }
+
+  .art {
+    flex: none;
+    width: clamp(96px, 11.6cqw, 168px);
+    aspect-ratio: 1;
+    border-radius: 12px;
+    background: var(--c-soft);
+  }
+
+  .art :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .copy {
+    flex: 1 1 300px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .tag {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+    color: var(--c-mahogany);
+  }
+
+  h3 {
+    font-size: clamp(24px, 2.1cqw, 30px);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+
+  .text {
+    max-width: 440px;
+    font-size: 18px;
+    line-height: 27px;
+    color: var(--c-muted);
+  }
+
+  .measures {
+    flex: 1 1 210px;
+    max-width: 260px;
+    min-width: 0;
+  }
+
+  .m-label {
+    margin-bottom: 8px;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
+    color: var(--c-muted);
+  }
+
+  .m-list {
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .m-list li {
+    padding: 7px 0;
+    border-top: 1px solid var(--c-line);
+    font-size: 16px;
+    line-height: 24px;
+  }
+</style>

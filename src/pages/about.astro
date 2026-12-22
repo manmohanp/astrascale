@@ -1,0 +1,22 @@
+---
+import AboutHero from '@/components/about/AboutHero.astro';
+import Careers from '@/components/about/Careers.astro';
+import Road from '@/components/about/Road.astro';
+import WhatWeBring from '@/components/about/WhatWeBring.astro';
+import WhoWeAre from '@/components/about/WhoWeAre.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="About us: AstraScale.ai"
+  description="AstraScale helps enterprises get measurable value from AI. We start with one process and prove the value. Everything we build is yours to keep."
+  path="/about"
+  current="about"
+  image="/og/about.png"
+>
+  <AboutHero />
+  <WhoWeAre />
+  <WhatWeBring />
+  <Road />
+  <Careers />
+</BaseLayout>

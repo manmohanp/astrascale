@@ -1,0 +1,23 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/components/home/Hero.astro';
+import LinkTiles from '@/components/home/LinkTiles.astro';
+import OfferTabs from '@/components/home/OfferTabs.astro';
+import SteamForge from '@/components/home/SteamForge.astro';
+import ValueCards from '@/components/home/ValueCards.astro';
+import ValueProof from '@/components/home/ValueProof.astro';
+---
+
+<BaseLayout
+  title="AstraScale.ai: measurable value from AI, in the processes that run your business"
+  description="AstraScale.ai helps enterprises redesign their core processes with AI built in. We measure the value with you, and everything we build is yours to keep."
+  path="/"
+  current="home"
+>
+  <Hero />
+  <ValueCards />
+  <OfferTabs />
+  <SteamForge />
+  <ValueProof />
+  <LinkTiles />
+</BaseLayout>
