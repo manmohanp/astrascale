@@ -6,7 +6,7 @@ import { defineConfig } from '@playwright/test';
 export default defineConfig({
   testDir: 'tests',
   fullyParallel: true,
-  reporter: process.env.CI ? 'github' : 'list',
+  reporter: 'list',
   webServer: {
     command: 'npm run preview -- --port 4399 --ignore-lock',
     url: 'http://localhost:4399',
