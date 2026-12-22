@@ -36,7 +36,7 @@ npm test
 - `check:build` reads `dist/` and fails on broken links and anchors, a missing title, description or share image, more than one main headline, leftover placeholder text, and colour codes used outside the design tokens.
 - `test` opens the built site in a browser at laptop and phone widths and checks the menu, tabs, panels, card row, behaviour with scripts off, and the automatic accessibility rules. The first time, run `npx playwright install chromium`, or use the Chrome you already have with `PW_CHANNEL=chrome npm test`.
 
-The same three steps run on every pull request (`.github/workflows/checks.yml`).
+Nothing runs these for you: run all three on your machine before opening a pull request.
 
 ## How the code is organised
 
