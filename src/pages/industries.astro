@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import FunctionGrid from '@/components/industries/FunctionGrid.astro';
+import IndustriesHero from '@/components/industries/IndustriesHero.astro';
+import IndustryExplorer from '@/components/industries/IndustryExplorer.astro';
+import YourBusiness from '@/components/industries/YourBusiness.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+// The `order` field in each content file sets the position on the page.
+const industries = (await getCollection('industries')).sort((a, b) => a.data.order - b.data.order);
+const functions = (await getCollection('functions')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout
+  title="Industries: AstraScale.ai"
+  description="Every industry has its own processes, controls and ways to measure value. We bring what we know of yours, then shape the work around your business."
+  path="/industries"
+  current="industries"
+  image="/og/industries.png"
+>
+  <IndustriesHero industries={industries} />
+  <IndustryExplorer industries={industries} />
+  <FunctionGrid functions={functions} />
+  <YourBusiness />
+</BaseLayout>

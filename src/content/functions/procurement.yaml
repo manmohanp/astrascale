@@ -1,0 +1,9 @@
+name: "Procurement"
+order: 5
+icon: package
+description: "Requests checked against policy and moved along without chasing."
+processes:
+  - "Purchase requests"
+  - "Supplier onboarding"
+  - "Quotes and comparisons"
+  - "Contract renewals"

@@ -1,0 +1,110 @@
+---
+// The two tiles at the end of the home page that lead to the other pages.
+import Icon from '@/components/ui/Icon.astro';
+
+const tiles = [
+  {
+    href: '/industries',
+    icon: 'building-2',
+    title: 'Industries',
+    text: 'Every industry has its own processes and controls, and every business runs them in its own way. See how we work with yours.',
+    action: 'Explore industries',
+  },
+  {
+    href: '/about',
+    icon: 'users',
+    title: 'About us',
+    text: 'We are leaders in business, product, AI and engineering who have taken enterprise AI into production many times over. See who we are and what we have built.',
+    action: 'Meet AstraScale.ai',
+  },
+] as const;
+---
+
+<section class="tiles" aria-label="More about AstraScale.ai">
+  <div class="wrap in">
+    {
+      tiles.map((tile) => (
+        <a class="tile" href={tile.href}>
+          <span class="tile-icon">
+            <Icon name={tile.icon} />
+          </span>
+          <h2>{tile.title}</h2>
+          <p>{tile.text}</p>
+          <span class="tile-action">
+            {tile.action}
+            <Icon name="arrow-right" size={20} />
+          </span>
+        </a>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .tiles {
+    background: var(--c-soft);
+    padding-inline: var(--gutter);
+    padding-block: clamp(56px, 6.4cqw, 92px);
+  }
+
+  .in {
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(20px, 2.2cqw, 32px);
+  }
+
+  .tile,
+  .tile:hover {
+    flex: 1 1 400px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: clamp(28px, 3.2cqw, 48px);
+    border: 1px solid var(--c-line-soft);
+    border-radius: var(--r-card);
+    background: var(--c-white);
+    color: var(--c-ink);
+    text-decoration: none;
+  }
+
+  .tile:hover {
+    border-color: var(--c-line-strong);
+  }
+
+  .tile-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+    background: var(--c-soft);
+    color: var(--c-mahogany);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  h2 {
+    margin-top: 10px;
+    font-size: clamp(28px, 2.8cqw, 38px);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    max-width: 480px;
+    color: var(--c-muted);
+  }
+
+  .tile-action {
+    margin-top: auto;
+    padding-top: 18px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 18px;
+    line-height: 24px;
+    font-weight: 600;
+    color: var(--c-mahogany);
+  }
+</style>

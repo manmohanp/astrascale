@@ -1,0 +1,125 @@
+---
+// "Then we shape it around your business": what we fit the work to, beyond the industry.
+import Icon from '@/components/ui/Icon.astro';
+import type { IconName } from '@/components/ui/icons';
+
+const fits: { icon: IconName; title: string; text: string }[] = [
+  {
+    icon: 'drafting-compass',
+    title: 'How your process runs today',
+    text: 'We map the real flow, including the exceptions and workarounds your teams rely on.',
+  },
+  {
+    icon: 'database',
+    title: 'The systems you already run',
+    text: 'We connect to your systems and data as they are, instead of asking you to replace them.',
+  },
+  {
+    icon: 'shield',
+    title: 'Your rules and controls',
+    text: 'Your policies, approvals and regulators set the limits the agents work within.',
+  },
+  {
+    icon: 'target',
+    title: 'The value you want',
+    text: 'You choose what to aim for, and that decides what we build first.',
+  },
+];
+---
+
+<section class="yours" id="your-business" aria-labelledby="your-business-title">
+  <div class="inner">
+    <div class="intro">
+      <p class="label">How we work with you</p>
+      <h2 class="h2" id="your-business-title">Then we shape it around your business</h2>
+      <p class="lead">
+        Two companies in the same industry rarely run a process the same way. The industry gives us a head start. The
+        fit comes from you.
+      </p>
+    </div>
+    <div class="grid">
+      {
+        fits.map((fit) => (
+          <div class="fit">
+            <span class="tile">
+              <Icon name={fit.icon} size={22} />
+            </span>
+            <h3>{fit.title}</h3>
+            <p>{fit.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .yours {
+    background: var(--c-white);
+    padding-inline: var(--gutter);
+    padding-block: clamp(56px, 7cqw, 100px);
+  }
+
+  .inner {
+    max-width: var(--wrap);
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(32px, 4cqw, 56px);
+  }
+
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .h2 {
+    max-width: 760px;
+  }
+
+  .lead {
+    max-width: 700px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: clamp(24px, 3cqw, 44px);
+  }
+
+  .fit {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 22px;
+    border-top: 2px solid var(--c-mahogany);
+  }
+
+  .tile {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--c-soft);
+    color: var(--c-mahogany);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  h3 {
+    font-size: 21px;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    /* As in the agreed design: the title breaks where it falls, without balancing the lines. */
+    text-wrap: wrap;
+  }
+
+  .fit p {
+    max-width: 420px;
+    font-size: 17px;
+    line-height: 26px;
+    color: var(--c-muted);
+  }
+</style>

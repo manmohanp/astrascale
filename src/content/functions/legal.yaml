@@ -1,0 +1,9 @@
+name: "Legal and contracts"
+order: 8
+icon: file-text
+description: "Contracts read and compared against your standards, for a lawyer to decide."
+processes:
+  - "Contract review"
+  - "Clause comparison"
+  - "Legal requests"
+  - "Document search"

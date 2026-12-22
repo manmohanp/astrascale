@@ -1,0 +1,46 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { mainMenu } from '@/data/site';
+---
+
+<BaseLayout
+  title="Page not found: AstraScale.ai"
+  description="This page does not exist. Find your way back to AstraScale.ai."
+  path="/404"
+  noindex
+>
+  <section class="section">
+    <div class="wrap lost">
+      <p class="label">Page not found</p>
+      <h1 class="h2">We can&rsquo;t find that page</h1>
+      <p class="lead">The address may be out of date. These pages will get you back on track.</p>
+      <ul class="links">
+        {mainMenu.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .lost {
+    min-height: 40vh;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+    margin-top: 8px;
+  }
+
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+    text-underline-offset: 4px;
+  }
+</style>

@@ -1,0 +1,150 @@
+---
+// The top bar: logo, main menu, and a Menu button on narrow screens.
+// With scripts off the menu links simply stay visible.
+import Logo from './Logo.astro';
+import { mainMenu, site, type PageKey } from '@/data/site';
+
+interface Props {
+  current?: PageKey;
+}
+const { current } = Astro.props;
+---
+
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="/" aria-label={`${site.name} home`}><Logo size={44} />{site.name}</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-menu" data-menu-button>Menu</button>
+    <nav class="nav" id="main-menu" aria-label="Main" data-menu>
+      {
+        mainMenu.map((item) => (
+          <a href={item.href} aria-current={item.key === current ? 'page' : undefined}>
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-menu-button]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+
+  if (button && menu) {
+    const setOpen = (open: boolean) => {
+      menu.classList.toggle('is-open', open);
+      button.setAttribute('aria-expanded', String(open));
+      button.textContent = open ? 'Close' : 'Menu';
+    };
+
+    button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        button.focus();
+      }
+    });
+  }
+</script>
+
+<style>
+  .hdr {
+    background: var(--c-white);
+    padding-inline: var(--gutter);
+  }
+
+  .hdr-in {
+    max-width: var(--wrap);
+    min-height: 84px;
+    margin-inline: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 24px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 84px;
+    color: var(--c-ink);
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 32px;
+  }
+
+  .nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    border-bottom: 2px solid transparent;
+    color: var(--c-ink);
+    font-size: 16px;
+    line-height: 24px;
+    text-decoration: none;
+  }
+
+  .nav a:hover {
+    border-bottom-color: var(--c-line-soft);
+  }
+
+  .nav a[aria-current='page'] {
+    border-bottom-color: var(--c-mahogany);
+  }
+
+  .menu-btn {
+    display: none;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--c-line-strong);
+    border-radius: var(--r-control);
+    background: transparent;
+    color: var(--c-ink);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* Narrow screens: the menu folds behind the Menu button (only when scripts run). */
+  @container page (max-width: 899.98px) {
+    .nav {
+      padding-bottom: 12px;
+    }
+
+    :global(html.js) .menu-btn {
+      display: inline-flex;
+    }
+
+    :global(html.js) .nav {
+      display: none;
+    }
+
+    :global(html.js) .nav.is-open {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      flex-basis: 100%;
+      padding-bottom: 24px;
+    }
+
+    :global(html.js) .nav.is-open a {
+      min-height: 52px;
+      border-bottom: 1px solid var(--c-line);
+      font-size: 18px;
+    }
+  }
+</style>

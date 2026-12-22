@@ -1,0 +1,228 @@
+---
+// "What we bring": the team's experience in numbers, one tile per field, and a link on to the home page.
+import Icon from '@/components/ui/Icon.astro';
+import type { IconName } from '@/components/ui/icons';
+import AboutSection from './AboutSection.astro';
+
+const fields: { icon: IconName; title: string; figure: string; measure: string; text: string }[] = [
+  {
+    icon: 'briefcase',
+    title: 'Business',
+    figure: '30+',
+    measure: 'Fortune 100 companies served',
+    text: 'Modernization for banks and telecoms, and AI agents moved into production.',
+  },
+  {
+    icon: 'message-square',
+    title: 'Product',
+    figure: '20+',
+    measure: 'patents as named inventors',
+    text: 'AI agent and fintech products, taken from first idea to live use at enterprise scale.',
+  },
+  {
+    icon: 'flask-conical',
+    title: 'AI',
+    figure: '10+',
+    measure: 'years building enterprise AI',
+    text: 'Systems built through each AI shift, from rules and machine learning to agents.',
+  },
+  {
+    icon: 'cloud',
+    title: 'Engineering',
+    figure: '10B+',
+    measure: 'interactions a year on systems we built',
+    text: 'Global engineering and cloud operations for voice, contact center and AI platforms.',
+  },
+];
+---
+
+<AboutSection
+  id="what-we-bring"
+  label="What we bring"
+  title="The experience we bring to your business"
+  lead="More than 100 combined years in business, product, AI and engineering."
+>
+  <div class="split">
+    <div class="headline">
+      <p class="big">300+</p>
+      <p class="big-label">enterprise deployments at scale</p>
+      <div class="companies">
+        <p class="companies-label">Companies we have worked at and with</p>
+        <p class="companies-list">
+          Kore.ai &middot; Tech Mahindra &middot; Wipro &middot; Sunera Technologies &middot; Virtusa &middot; Lloyds
+          Bank &middot; 3i Infotech &middot; Jocata
+        </p>
+      </div>
+    </div>
+    <ul class="tiles">
+      {
+        fields.map((field) => (
+          <li class="tile">
+            <div class="tile-head">
+              <span class="badge">
+                <Icon name={field.icon} size={18} />
+              </span>
+              <h3>{field.title}</h3>
+            </div>
+            <p class="stat">
+              <span class="figure">{field.figure}</span> <span class="measure">{field.measure}</span>
+            </p>
+            <p class="tile-text">{field.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <p class="more">
+    <a href="/">See how we turn this into value for you<Icon name="arrow-right" size={20} /></a>
+  </p>
+</AboutSection>
+
+<style>
+  .split {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: clamp(24px, 3.6cqw, 52px);
+  }
+
+  .headline {
+    flex: 1 1 300px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .big {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: clamp(72px, 9cqw, 124px);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    color: var(--c-mahogany);
+  }
+
+  .big-label {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: clamp(22px, 2cqw, 26px);
+    line-height: 1.25;
+    color: var(--c-ink);
+    text-wrap: wrap;
+  }
+
+  .companies {
+    margin-top: auto;
+    padding-top: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .companies-label {
+    font-size: 15px;
+    line-height: 20px;
+    font-weight: 700;
+    color: var(--c-muted);
+    text-wrap: wrap;
+  }
+
+  .companies-list {
+    max-width: 420px;
+    font-size: 17px;
+    line-height: 28px;
+    color: var(--c-ink);
+    text-wrap: wrap;
+  }
+
+  .tiles {
+    flex: 1.9 1 540px;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: clamp(14px, 1.6cqw, 20px);
+  }
+
+  .tile {
+    border: 1px solid var(--c-line-soft);
+    border-radius: 20px;
+    background: var(--c-white);
+    padding: clamp(20px, 2.2cqw, 28px);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .tile-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .badge {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--c-soft);
+    color: var(--c-mahogany);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    text-wrap: wrap;
+  }
+
+  .stat {
+    margin-top: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-wrap: wrap;
+  }
+
+  .figure {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: clamp(36px, 3.6cqw, 48px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--c-mahogany);
+  }
+
+  .measure {
+    font-size: 17px;
+    line-height: 24px;
+    font-weight: 600;
+    color: var(--c-ink);
+  }
+
+  .tile-text {
+    max-width: 420px;
+    font-size: 17px;
+    line-height: 26px;
+    color: var(--c-muted);
+  }
+
+  .more {
+    text-wrap: wrap;
+  }
+
+  .more a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font-size: 18px;
+    line-height: 24px;
+    font-weight: 600;
+    color: var(--c-mahogany);
+    text-underline-offset: 4px;
+  }
+</style>

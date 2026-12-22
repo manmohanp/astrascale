@@ -1,0 +1,9 @@
+name: "HR and employee services"
+order: 3
+icon: users
+description: "A single assistant answers and acts across your HR systems."
+processes:
+  - "Hiring and onboarding"
+  - "Employee questions"
+  - "Leave and payroll queries"
+  - "Learning and policy"

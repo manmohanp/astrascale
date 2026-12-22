@@ -1,0 +1,70 @@
+---
+// The site's button. Three looks: "primary" (mahogany, the main action on a light background),
+// "cream" (on the mahogany panel) and "outline" (a quieter second action). Never blue.
+// The arrow after the label is part of the style.
+import Icon from './Icon.astro';
+
+interface Props {
+  href: string;
+  variant?: 'primary' | 'cream' | 'outline';
+  arrow?: boolean;
+}
+const { href, variant = 'primary', arrow = true } = Astro.props;
+---
+
+<a class:list={['btn', `btn--${variant}`]} href={href}>
+  <slot />{arrow && <Icon name="arrow-right" size={20} class="btn-arrow" />}
+</a>
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 0 24px;
+    border: 1px solid;
+    border-radius: var(--r-control);
+    font-size: 18px;
+    line-height: 24px;
+    font-weight: 600;
+    text-decoration: none;
+    text-underline-offset: 4px;
+  }
+
+  .btn:hover {
+    text-decoration: underline;
+  }
+
+  .btn--primary,
+  .btn--primary:hover {
+    background: var(--c-mahogany);
+    border-color: var(--c-mahogany);
+    color: var(--c-white);
+  }
+
+  .btn--cream,
+  .btn--cream:hover {
+    background: var(--c-cream);
+    border-color: var(--c-cream);
+    color: var(--c-mahogany);
+  }
+
+  .btn--outline,
+  .btn--outline:hover {
+    background: transparent;
+    border-color: var(--c-line-strong);
+    color: var(--c-ink);
+  }
+
+  .btn :global(.btn-arrow) {
+    margin-left: 10px;
+  }
+
+  /* Full width on phones. */
+  @container page (max-width: 599.98px) {
+    .btn {
+      min-width: 100%;
+    }
+  }
+</style>

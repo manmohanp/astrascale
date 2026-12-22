@@ -1,0 +1,57 @@
+---
+// The frame every page shares: head tags, top bar, the page's own content, closing card and footer.
+// A new page only needs: <BaseLayout title description path current> ...sections... </BaseLayout>
+import '@fontsource-variable/schibsted-grotesk/wght.css';
+import '@fontsource-variable/schibsted-grotesk/wght-italic.css';
+import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
+import '@fontsource-variable/atkinson-hyperlegible-next/wght-italic.css';
+import '@/styles/tokens.css';
+import '@/styles/global.css';
+
+import ClosingCard from '@/components/site/ClosingCard.astro';
+import Footer from '@/components/site/Footer.astro';
+import Header from '@/components/site/Header.astro';
+import Seo from '@/components/site/Seo.astro';
+import type { PageKey } from '@/data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  current?: PageKey;
+  image?: string;
+  imageAlt?: string;
+  noindex?: boolean;
+  /** Set to false on a page that should not end with the closing card. */
+  closingCard?: boolean;
+}
+const { title, description, path, current, image, imageAlt, noindex, closingCard = true } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Seo title={title} description={description} path={path} image={image} imageAlt={imageAlt} noindex={noindex} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#ffffff" />
+    <!-- Marks that scripts run, so tabs and menus can fold content without a flash. Without it, everything shows. -->
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="page">
+      <Header current={current} />
+      <main id="main">
+        <slot />
+        {closingCard && <ClosingCard />}
+      </main>
+      <Footer />
+    </div>
+  </body>
+</html>

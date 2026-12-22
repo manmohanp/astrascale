@@ -1,0 +1,83 @@
+---
+// Careers: who we look for and how to get in touch, beside a quiet picture.
+import Button from '@/components/ui/Button.astro';
+import { site } from '@/data/site';
+import AboutSection from './AboutSection.astro';
+---
+
+<AboutSection id="careers">
+  <div class="split">
+    <div class="copy">
+      <p class="label">Careers</p>
+      <h2 class="h2" id="careers-title">Work where the result is the measure</h2>
+      <p class="text">
+        We are a small team of people who have taken AI into production at enterprise scale. We look for people who want
+        to stay close to the customer&rsquo;s result and see their work through to live use.
+      </p>
+      <p class="text">
+        We don&rsquo;t list open roles here yet. Tell us what you have built and what you want to do next.
+      </p>
+      <p class="cta">
+        <Button href={`mailto:${site.email}`} variant="outline">Write to us</Button>
+      </p>
+    </div>
+    <div class="picture">
+      <svg viewBox="0 0 520 340" aria-hidden="true">
+        <rect width="520" height="340" fill="#fbf7f2"></rect>
+        <path d="M0 220 C160 220 280 130 360 130 C430 130 470 180 520 190 V340 H0Z" fill="#f7ebdf"></path>
+        <path d="M0 250 C90 205 170 196 240 216 C330 242 420 250 520 216 V340 H0Z" fill="#f3dfcc"></path>
+        <path d="M0 292 C120 256 240 284 330 272 C410 263 470 274 520 283 V340 H0Z" fill="#ecd3bd"></path>
+        <g fill="none" stroke="#ffffff" stroke-linecap="round">
+          <path d="M360 136 C374 170 300 190 320 222" stroke-width="3"></path>
+          <path d="M320 222 C336 248 262 256 282 282" stroke-width="5"></path>
+          <path d="M282 282 C300 308 226 318 250 340" stroke-width="8"></path>
+        </g>
+        <path
+          d="M360 64Q363.2 80.8 380 84Q363.2 87.2 360 104Q356.8 87.2 340 84Q356.8 80.8 360 64Z"
+          fill="#e8a27a"></path>
+      </svg>
+    </div>
+  </div>
+</AboutSection>
+
+<style>
+  .split {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: clamp(28px, 5cqw, 72px);
+  }
+
+  .copy {
+    flex: 1.2 1 420px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .h2 {
+    max-width: 860px;
+  }
+
+  .text {
+    max-width: 620px;
+    color: var(--c-muted);
+  }
+
+  .cta {
+    margin-top: 8px;
+  }
+
+  .picture {
+    flex: 1 1 340px;
+    min-width: 0;
+  }
+
+  .picture svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--r-card);
+  }
+</style>

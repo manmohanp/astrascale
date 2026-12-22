@@ -1,0 +1,9 @@
+name: "Finance"
+order: 2
+icon: coins
+description: "Routine items read, matched and posted, with exceptions raised for a decision."
+processes:
+  - "Invoices and payables"
+  - "Collections and receivables"
+  - "Expenses"
+  - "Month-end close"

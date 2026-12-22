@@ -1,0 +1,509 @@
+---
+// "Start with your industry": every industry from src/content/industries, each in its own panel.
+// Wide screens show a list on the left and one panel on the right (tabs); narrow screens fold the panels (accordion).
+// The words of every industry are always in the page. With scripts off the panels simply stack.
+import type { CollectionEntry } from 'astro:content';
+import Icon from '@/components/ui/Icon.astro';
+
+interface Props {
+  industries: CollectionEntry<'industries'>[];
+}
+const { industries } = Astro.props;
+---
+
+<section class="start" id="industries" aria-labelledby="industries-title">
+  <div class="intro">
+    <h2 class="h2" id="industries-title">Start with your industry</h2>
+    <p class="hint">
+      Choose yours to see the processes we redesign with AI, the value we help you prove, and the experience we bring.
+    </p>
+  </div>
+
+  <div class="explorer" data-tabs data-hash>
+    <div class="tablist" role="tablist" aria-label="Industries" aria-orientation="vertical">
+      {
+        industries.map(({ id, data }, i) => (
+          <button
+            type="button"
+            role="tab"
+            class="tab"
+            id={`${id}-tab`}
+            aria-controls={id}
+            aria-selected={i === 0 ? 'true' : 'false'}
+          >
+            <span class="tile">
+              <Icon name={data.icon} size={22} />
+            </span>
+            <span class="names">
+              <span class="name">{data.name}</span> <span class="sub">{data.summary}</span>
+            </span>
+            <Icon name="chevron-right" size={20} class="arrow" />
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="panels">
+      {
+        industries.map(({ id, data }) => (
+          <section class="panel" id={id} data-panel>
+            <h3 class="panel-head" data-panel-heading>
+              <span class="tile">
+                <Icon name={data.icon} size={26} />
+              </span>
+              <span class="names">
+                <span class="name">{data.name}</span> <span class="sub">{data.summary}</span>
+              </span>
+              <Icon name="chevron-down" size={22} class="arrow" />
+            </h3>
+            <div class="panel-body" data-panel-body>
+              <p class="panel-intro">{data.intro}</p>
+              <div class="facts">
+                <div class="fact-measures">
+                  <h4 class="kicker">Value we help you prove</h4>
+                  <ul class="measures">
+                    {data.measures.map((measure) => (
+                      <li>
+                        <svg class="star" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                          <path d="M12 1Q13.8 10.2 23 12Q13.8 13.8 12 23Q10.2 13.8 1 12Q10.2 10.2 12 1Z" />
+                        </svg>
+                        {measure}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div class="fact-experience">
+                  <h4 class="kicker">Experience we bring</h4>
+                  <p>{data.experience}</p>
+                </div>
+              </div>
+              <div>
+                <h4 class="kicker">Processes we redesign with AI</h4>
+                <ul class="processes">
+                  {data.processes.map((process) => (
+                    <li>
+                      <b>{process.name}</b> <span>{process.description}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initTabs } from '@/scripts/tabs';
+  initTabs();
+</script>
+
+<style>
+  .start {
+    background: var(--c-white);
+    padding-inline: var(--gutter);
+    padding-block: clamp(8px, 1.6cqw, 24px) clamp(64px, 7.8cqw, 112px);
+  }
+
+  .intro {
+    max-width: var(--wrap);
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .h2 {
+    max-width: 760px;
+  }
+
+  .hint {
+    max-width: 700px;
+    color: var(--c-muted);
+  }
+
+  /* ---------- Scripts off (and the base for both other looks): every panel shown, stacked ---------- */
+
+  .explorer {
+    /* Read by tabs.ts. It answers by setting data-mode on this element. */
+    --tabs-mode: accordion;
+    --panel-gap: clamp(20px, 2.2cqw, 28px);
+    max-width: var(--wrap);
+    margin-inline: auto;
+    margin-top: clamp(32px, 3.6cqw, 52px);
+    scroll-margin-top: 16px;
+  }
+
+  .tablist {
+    display: none;
+  }
+
+  .panels {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .panel {
+    background: var(--c-soft);
+    border-radius: var(--r-card);
+    padding: clamp(24px, 3cqw, 40px);
+    display: flex;
+    flex-direction: column;
+    gap: var(--panel-gap);
+    scroll-margin-top: 16px;
+  }
+
+  .panel-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: clamp(26px, 2.5cqw, 34px);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    /* As in the agreed design: these names break where they fall, without balancing the lines. */
+    text-wrap: wrap;
+  }
+
+  /* For the accordion, tabs.ts wraps the heading's content in a button, and the button stays if the screen later
+     widens. By default it is invisible and lays its content out exactly as the heading does. */
+  .panel-head :global(.acc-toggle) {
+    display: flex;
+    align-items: center;
+    gap: inherit;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: inherit;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: left;
+  }
+
+  .tile {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .panel-head .tile {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--r-tile);
+    background: var(--c-white);
+    color: var(--c-mahogany);
+  }
+
+  .names {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .name {
+    display: block;
+  }
+
+  .sub {
+    display: block;
+    margin-top: 3px;
+    font-family: var(--font-text);
+    font-size: 15px;
+    line-height: 20px;
+    font-weight: 400;
+    letter-spacing: normal;
+    color: var(--c-muted);
+  }
+
+  /* The arrow belongs to the folded look only. */
+  .panel-head :global(.arrow) {
+    display: none;
+  }
+
+  .panel-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--panel-gap);
+  }
+
+  .panel-intro {
+    max-width: 700px;
+    font-size: clamp(17px, 1.4cqw, 19px);
+    line-height: 1.5;
+    color: var(--c-muted);
+  }
+
+  .facts {
+    background: var(--c-white);
+    border-radius: var(--r-tile);
+    padding: 18px 22px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px clamp(24px, 3cqw, 44px);
+  }
+
+  .fact-measures {
+    flex: 1.25 1 300px;
+    min-width: 0;
+  }
+
+  .fact-experience {
+    flex: 1 1 260px;
+    min-width: 0;
+  }
+
+  .kicker {
+    font-family: var(--font-text);
+    font-size: 15px;
+    line-height: 20px;
+    font-weight: 700;
+    color: var(--c-muted);
+  }
+
+  .measures {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+  }
+
+  .measures li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--c-ink);
+  }
+
+  .star {
+    fill: var(--c-sky);
+  }
+
+  .fact-experience p {
+    margin-top: 10px;
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--c-ink);
+  }
+
+  .processes {
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+    column-gap: clamp(24px, 3cqw, 40px);
+    border-bottom: 1px solid var(--c-line-soft);
+  }
+
+  .processes li {
+    padding: 13px 0;
+    border-top: 1px solid var(--c-line-soft);
+  }
+
+  .processes b {
+    display: block;
+    font-size: 17px;
+    line-height: 24px;
+    color: var(--c-ink);
+  }
+
+  .processes span {
+    display: block;
+    margin-top: 2px;
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--c-muted);
+    text-wrap: pretty;
+  }
+
+  /* ---------- The list of industries (shown only in the tabs look) ---------- */
+
+  .tab {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 11px 12px 11px 14px;
+    border: 1px solid var(--c-line);
+    border-radius: var(--r-tile);
+    background: var(--c-white);
+    color: var(--c-muted);
+    font-family: var(--font-text);
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .tab .tile {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    background: var(--c-soft);
+    color: var(--c-mahogany);
+  }
+
+  .tab .name {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .tab :global(.arrow) {
+    color: var(--c-mahogany);
+    opacity: 0;
+  }
+
+  .tab:hover,
+  .tab[aria-selected='true'] {
+    color: var(--c-ink);
+  }
+
+  .tab[aria-selected='true'] {
+    background: var(--c-soft);
+    border-color: var(--c-soft);
+  }
+
+  .tab[aria-selected='true'] .tile {
+    background: var(--c-mahogany);
+    color: var(--c-white);
+  }
+
+  .tab[aria-selected='true'] :global(.arrow) {
+    opacity: 1;
+  }
+
+  /* ---------- Narrow screens with scripts on: accordion ----------
+     Each rule covers two moments: after tabs.ts has set data-mode="accordion", and the instant before it runs
+     (no data-mode yet), so the page does not jump when the script starts. */
+  @container page (max-width: 959.98px) {
+    :global(html.js) .explorer:is([data-mode='accordion'], :not([data-mode])) .panels {
+      gap: 10px;
+      padding-top: 10px;
+    }
+
+    :global(html.js) .explorer:is([data-mode='accordion'], :not([data-mode])) .panel {
+      display: block;
+      padding: 0;
+      border-radius: 0;
+      background: none;
+      /* Colours of a folded row. The open row changes them below. */
+      --row-bg: var(--c-white);
+      --row-line: var(--c-line);
+      --row-radius: var(--r-tile);
+      --tile-bg: var(--c-soft);
+      --tile-ink: var(--c-mahogany);
+      --arrow-turn: none;
+    }
+
+    :global(html.js) .explorer:is([data-mode='accordion'], :not([data-mode])) .panel-head {
+      display: block;
+      font-size: 19px;
+      line-height: 1.2;
+      letter-spacing: normal;
+    }
+
+    /* The row itself: the button tabs.ts puts inside the heading, or the heading until then. */
+    :global(html.js) .explorer:not([data-mode]) .panel-head,
+    .explorer[data-mode='accordion'] .panel-head :global(.acc-toggle) {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 14px;
+      border: 1px solid var(--row-line);
+      border-radius: var(--row-radius);
+      background: var(--row-bg);
+    }
+
+    .explorer[data-mode='accordion'] .panel-head :global(.acc-toggle) {
+      cursor: pointer;
+    }
+
+    /* The open row. Before the script runs, that is the first one. */
+    :global(html.js) .explorer:not([data-mode]) .panel:first-child .panel-head,
+    .explorer[data-mode='accordion'] .panel-head :global(.acc-toggle[aria-expanded='true']) {
+      --row-bg: var(--c-soft);
+      --row-line: var(--c-soft);
+      --row-radius: var(--r-tile) var(--r-tile) 0 0;
+      --tile-bg: var(--c-mahogany);
+      --tile-ink: var(--c-white);
+      --arrow-turn: rotate(180deg);
+    }
+
+    :global(html.js) .explorer:is([data-mode='accordion'], :not([data-mode])) .panel-head .tile {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: var(--tile-bg);
+      color: var(--tile-ink);
+    }
+
+    :global(html.js) .explorer:is([data-mode='accordion'], :not([data-mode])) .panel-head .tile :global(svg) {
+      width: 22px;
+      height: 22px;
+    }
+
+    :global(html.js) .explorer:is([data-mode='accordion'], :not([data-mode])) .panel-head :global(.arrow) {
+      display: block;
+      color: var(--c-mahogany);
+      transform: var(--arrow-turn);
+    }
+
+    :global(html.js) .explorer:is([data-mode='accordion'], :not([data-mode])) .panel-body {
+      background: var(--c-soft);
+      border-radius: 0 0 var(--r-tile) var(--r-tile);
+      padding: 18px 16px 22px;
+    }
+
+    /* Before the script runs: fold every panel but the first, as the script is about to. */
+    :global(html.js) .explorer:not([data-mode]) .panel:not(:first-child) .panel-body {
+      display: none;
+    }
+  }
+
+  /* ---------- Wide screens with scripts on: tabs ---------- */
+  @container page (min-width: 960px) {
+    .explorer {
+      --tabs-mode: tabs;
+    }
+
+    :global(html.js) .explorer:is([data-mode='tabs'], :not([data-mode])) {
+      display: flex;
+      align-items: stretch;
+      gap: clamp(20px, 2.4cqw, 32px);
+    }
+
+    :global(html.js) .explorer:is([data-mode='tabs'], :not([data-mode])) .tablist {
+      flex: 0 0 clamp(310px, 29cqw, 384px);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    :global(html.js) .explorer:is([data-mode='tabs'], :not([data-mode])) .panels {
+      flex: 1 1 0;
+      min-width: 0;
+      gap: 0;
+    }
+
+    /* The short line already shows in the list beside the panel. */
+    :global(html.js) .explorer:is([data-mode='tabs'], :not([data-mode])) .panel-head .sub {
+      display: none;
+    }
+
+    /* The one panel on show fills the height of the list beside it. */
+    :global(html.js) .explorer:is([data-mode='tabs'], :not([data-mode])) .panel {
+      flex: 1 0 auto;
+    }
+
+    /* Before the script runs: show only the first panel, as the script is about to. */
+    :global(html.js) .explorer:not([data-mode]) .panel:not(:first-child) {
+      display: none;
+    }
+  }
+</style>

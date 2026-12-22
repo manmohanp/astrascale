@@ -1,0 +1,65 @@
+---
+// One band of the About us page: the background, the page gutters and the column of content.
+// Give `label`, `title` and `lead` for the usual opening lines; leave them out to lay the opening out yourself
+// (then give your own heading the id "<id>-title").
+interface Props {
+  id: string;
+  /** Quiet background instead of white. */
+  soft?: boolean;
+  label?: string;
+  title?: string;
+  lead?: string;
+  /** Widest the heading may run, in pixels. */
+  titleWidth?: number;
+}
+const { id, soft = false, label, title, lead, titleWidth = 760 } = Astro.props;
+---
+
+<section id={id} class:list={['band', { soft }]} aria-labelledby={`${id}-title`}>
+  <div class="inner">
+    {
+      title && (
+        <div class="intro">
+          {label && <p class="label">{label}</p>}
+          <h2 class="h2" id={`${id}-title`} style={`--title-width: ${titleWidth}px`} set:text={title} />
+          {lead && <p class="lead">{lead}</p>}
+        </div>
+      )
+    }
+    <slot />
+  </div>
+</section>
+
+<style>
+  .band {
+    background: var(--c-white);
+    padding-inline: var(--gutter);
+    padding-block: clamp(56px, 7cqw, 100px);
+  }
+
+  .band.soft {
+    background: var(--c-soft);
+  }
+
+  .inner {
+    max-width: var(--wrap);
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(32px, 4cqw, 56px);
+  }
+
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .h2 {
+    max-width: var(--title-width);
+  }
+
+  .lead {
+    max-width: 700px;
+  }
+</style>

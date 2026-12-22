@@ -1,0 +1,259 @@
+---
+// "How we get there": the road from pilot to production, as an ordered list.
+// Each stop names where enterprise AI gets stuck, then what we do about it. The last item is the destination.
+// One markup: stacked down a vertical line on narrow pages, laid along a horizontal line from 1100px.
+// role="list" keeps it a list for screen readers that drop the role once the numbers are styled away.
+import Icon from '@/components/ui/Icon.astro';
+import type { IconName } from '@/components/ui/icons';
+import AboutSection from './AboutSection.astro';
+
+const stops: { icon: IconName; obstacle: string; answer: string }[] = [
+  {
+    icon: 'circle-pause',
+    obstacle: 'Pilots that never scale',
+    answer: 'We start with one process and take it into daily use.',
+  },
+  {
+    icon: 'shield',
+    obstacle: 'Controls must come first',
+    answer: 'Guardrails, approvals and an audit trail from day one.',
+  },
+  {
+    icon: 'database',
+    obstacle: 'Siloed systems and data',
+    answer: 'Connectors link the systems you already run.',
+  },
+  {
+    icon: 'coins',
+    obstacle: 'Value is hard to prove',
+    answer: 'We agree the starting point, then track the value with you.',
+  },
+  {
+    icon: 'fast-forward',
+    obstacle: 'Technology keeps moving',
+    answer: 'You can switch models and clouds without rebuilding.',
+  },
+  {
+    icon: 'users',
+    obstacle: 'Talent is scarce',
+    answer: 'Our team works alongside yours, then hands over.',
+  },
+];
+---
+
+<AboutSection
+  id="road"
+  soft
+  label="How we get there"
+  title="The road from pilot to production"
+  lead="We have travelled it many times. This is where enterprise AI usually gets stuck, and what we do about it."
+>
+  <ol class="road" role="list" style={`--stops: ${stops.length}; --end: ${stops.length + 1}`}>
+    {
+      stops.map((stop, i) => (
+        <li class="stop" style={`--n: ${i + 1}`}>
+          <div class="obstacle">
+            <span class="badge">
+              <Icon name={stop.icon} size={19} />
+            </span>
+            <h3>{stop.obstacle}</h3>
+          </div>
+          <span class="dot" aria-hidden="true" />
+          <p class="answer">{stop.answer}</p>
+        </li>
+      ))
+    }
+    <li class="end">
+      <span class="star">
+        <svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true">
+          <circle cx="22" cy="22" r="22" fill="#54201a"></circle>
+          <path d="M22 9Q24.1 19.9 35 22Q24.1 24.1 22 35Q19.9 24.1 9 22Q19.9 19.9 22 9Z" fill="#9acbff"></path>
+        </svg>
+      </span>
+      <span class="end-label">In daily production</span>
+    </li>
+  </ol>
+</AboutSection>
+
+<style>
+  /* Narrow pages: the line runs down the left, each stop to its right. */
+  .road {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    column-gap: 16px;
+    max-width: 640px;
+  }
+
+  /* The road itself. */
+  .road::before {
+    content: '';
+    grid-column: 1;
+    grid-row: 1 / span var(--end);
+    justify-self: center;
+    width: 2px;
+    margin: 20px 0 22px;
+    border-radius: 2px;
+    background: var(--c-line-soft);
+  }
+
+  .stop,
+  .end {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+  }
+
+  .stop {
+    grid-row: var(--n);
+  }
+
+  .obstacle {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .badge {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--c-white);
+    color: var(--c-mahogany);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  h3 {
+    font-size: 18px;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  .dot {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: center;
+    align-self: start;
+    position: relative;
+    z-index: 1;
+    width: 24px;
+    height: 24px;
+    margin-top: 13px;
+    border: 5px solid var(--c-soft);
+    border-radius: 50%;
+    background: var(--c-mahogany);
+  }
+
+  .answer {
+    grid-column: 2;
+    grid-row: 2;
+    padding: 6px 0 24px;
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--c-muted);
+  }
+
+  .end {
+    grid-row: var(--end);
+    align-items: center;
+  }
+
+  .star {
+    grid-column: 1;
+    justify-self: center;
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+  }
+
+  .end-label {
+    grid-column: 2;
+    font-size: 15px;
+    line-height: 20px;
+    font-weight: 700;
+    color: var(--c-mahogany);
+  }
+
+  /* Wide pages: the line runs left to right; obstacles sit above it, answers below, the star at its end. */
+  @container page (min-width: 1100px) {
+    .road {
+      grid-template-columns: repeat(var(--stops), minmax(0, 1fr)) 44px;
+      grid-template-rows: auto 44px auto;
+      column-gap: 20px;
+      max-width: none;
+    }
+
+    .road::before {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      justify-self: stretch;
+      align-self: center;
+      width: auto;
+      height: 2px;
+      margin: 0 30px 0 0;
+    }
+
+    .stop {
+      grid-column: var(--n);
+      grid-row: 1 / span 3;
+      grid-template-columns: none;
+      grid-template-rows: subgrid;
+    }
+
+    .obstacle {
+      grid-column: 1;
+      align-self: end;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+      padding-bottom: 12px;
+    }
+
+    h3 {
+      min-height: 45px;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .dot {
+      grid-column: 1;
+      grid-row: 2;
+      justify-self: start;
+      align-self: center;
+      margin: 0 0 0 -5px;
+    }
+
+    .answer {
+      grid-column: 1;
+      grid-row: 3;
+      padding: 12px 0 0;
+    }
+
+    .end {
+      grid-column: var(--end);
+      grid-row: 2;
+      display: block;
+      align-self: center;
+      position: relative;
+    }
+
+    .star {
+      display: flex;
+    }
+
+    /* The star says it by sight here; the words stay for screen readers. */
+    .end-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+</style>

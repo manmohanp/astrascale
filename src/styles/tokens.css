@@ -1,0 +1,35 @@
+/* Design tokens: the only place colours, fonts and page measures are defined.
+   They come from the AstraScale.ai design system ("Earth to sky"). Use the names, never a loose colour code. */
+:root {
+  /* Colour */
+  --c-white: #ffffff;
+  --c-soft: #fbf7f2; /* quiet section and tile background */
+  --c-sand: #f3dfcc;
+  --c-cream: #fff0dd;
+  --c-clay: #e8a27a;
+  --c-rust: #ae5138;
+  --c-mahogany: #54201a; /* brand colour; at most one mahogany panel on a page */
+  --c-sky: #9acbff; /* accent on mahogany */
+  --c-blue: #17498a; /* text links and focus ring */
+  --c-ink: #1e1311; /* headings and body text */
+  --c-muted: #514442; /* secondary text */
+  --c-line: #e2dcd6; /* hairlines */
+  --c-line-soft: #d2c5b7; /* borders on soft backgrounds */
+  --c-line-strong: #8b7875; /* borders of controls */
+  --c-plum: #912959; /* the logo only */
+
+  /* Type */
+  --font-head: 'Schibsted Grotesk Variable', 'Schibsted Grotesk', Arial, sans-serif;
+  --font-text: 'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', Arial, sans-serif;
+
+  /* Page measures. cqw is one hundredth of the page width (see .page in global.css). */
+  --wrap: 1280px;
+  --gutter: max(24px, min(5.6cqw, 80px));
+  --section-pad: clamp(64px, 7.8cqw, 112px);
+
+  /* Shape */
+  --r-control: 10px;
+  --r-tile: 16px;
+  --r-card: 24px;
+  --r-panel: 28px;
+}

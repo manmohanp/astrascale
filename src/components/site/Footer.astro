@@ -1,0 +1,78 @@
+---
+// The footer, the same on every page.
+import Logo from './Logo.astro';
+import { footerLinks, mainMenu, site } from '@/data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="ftr">
+  <div class="ftr-in">
+    <a class="brand" href="/" aria-label={`${site.name} home`}><Logo size={40} />{site.name}</a>
+    <nav class="links" aria-label="Footer">
+      {[...mainMenu, ...footerLinks].map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+    <p class="legal">&copy; {year} {site.name}</p>
+  </div>
+</footer>
+
+<style>
+  .ftr {
+    background: var(--c-white);
+    padding-inline: var(--gutter);
+    padding-block: 36px 44px;
+    border-top: 1px solid var(--c-line);
+  }
+
+  .ftr-in {
+    max-width: var(--wrap);
+    margin-inline: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px 40px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    color: var(--c-ink);
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 28px;
+  }
+
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--c-ink);
+    font-size: 16px;
+    line-height: 24px;
+    text-decoration: none;
+  }
+
+  .links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .legal {
+    flex: 1 1 100%;
+    font-size: 15px;
+    line-height: 22px;
+    color: var(--c-muted);
+  }
+</style>

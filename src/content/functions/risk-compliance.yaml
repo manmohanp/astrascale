@@ -1,0 +1,9 @@
+name: "Risk and compliance"
+order: 7
+icon: shield
+description: "Evidence gathered and checked as the work happens, with a clear trail."
+processes:
+  - "Policy checks"
+  - "Controls testing"
+  - "Audit evidence"
+  - "Regulatory change"
